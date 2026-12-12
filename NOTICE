@@ -1,0 +1,7 @@
+OpenROAD EDA Intelligence Framework is an independent project built around
+interfaces and public file formats used by OpenROAD-flow-scripts (ORFS).
+
+ORFS build and run scripts are covered by the BSD 3-Clause License in LICENSE.
+OpenROAD, Yosys, KLayout, platform files, designs, and other third-party
+components retain their respective copyrights and licenses. This repository
+does not redistribute the ORFS source tree, PDKs, or third-party binaries.
