@@ -40,6 +40,8 @@ class CoreTests(unittest.TestCase):
     self.assertIn("duplicate clock: c",bad["warnings"]); self.assertIn("set_clock_latency",bad["unsupported_commands"])
 
   def test_real_nangate45_cross_file_integration(self):
+    if not Path("flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.lef").exists():
+      self.skipTest("Nangate45 source files are not bundled in the independent release")
     t=analyze_technology("flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.lef", "flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib", tech_lef="flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef")
     self.assertEqual(t["matched_cells"],134); self.assertEqual(t["lib_only_cells"],["TAPCELL_X1"])
     self.assertEqual(t["lef_units_database_microns"],2000); self.assertEqual(len(t["routing_layers"]),10)
