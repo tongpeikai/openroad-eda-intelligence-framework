@@ -33,11 +33,11 @@ The test suite contains 5 tests and exercises all six modules, including a real 
 python -m unittest discover -s eda_enhancements/tests -v
 ```
 
-Result on 2026-12-12: `Ran 5 tests ... OK`; Python bytecode compilation passed and OpenROAD LEF/Liberty loading passed. WSL2 has OpenROAD 26Q2, Yosys 0.33 and KLayout 0.28.16; Docker's Linux daemon is unavailable. Complete gcd integration was not possible after the compatible Yosys upgrade was stopped. No timing, area, wirelength, congestion, DRC, runtime, memory-saving or PPA improvement is claimed.
+Result on 2026-12-12: `Ran 5 tests ... OK`; Python bytecode compilation passed and OpenROAD LEF/Liberty loading passed. WSL2 has OpenROAD 26Q2, Yosys 0.33 and KLayout 0.28.16; Docker's Linux daemon is unavailable. Native ORFS synthesis remains incompatible with Yosys 0.33, so the validated flow used the explicitly recorded external Yosys netlist. OpenROAD then completed floorplan, PDN, placement, CTS, global routing and detailed routing: global routing overflow 0 / 6027 um wirelength; detailed routing 3463 um wirelength / 3163 vias. Embedded KLayout `pya` converted and verified the final GDS: top cell `gcd`, 20 layers, no empty cells or orphan cells, 585810 bytes, SHA256 `edbf5193e1c0f10c1340ba1ad5f2bfec0a210b2461713cf5c70535eadf3f1c05`. Power is N/A; signoff DRC/LVS and RCX extraction are not claimed.
 
 ## Limitations and next step
 
-The STA and congestion parsers intentionally support common report patterns rather than every OR/OpenSTA version. A future Git-backed checkout with built tools should add golden reports from a small public platform/design and a thin ORFS flow adapter. The scheduler now launches and samples local subprocesses, but does not yet perform full multi-process admission orchestration. Power extraction, OpenDB bindings, and real gcd RTL-to-GDSII evidence remain blocked on the missing toolchain.
+The STA and congestion parsers intentionally support common report patterns rather than every OR/OpenSTA version. The GDS experiment uses an external synthesis compatibility path and is not an untouched native ORFS run. The scheduler now launches and samples local subprocesses, but does not yet perform full multi-process admission orchestration. Signoff DRC/LVS, RCX-based final timing and power extraction remain outside the validated result.
 
 ## Compliance
 

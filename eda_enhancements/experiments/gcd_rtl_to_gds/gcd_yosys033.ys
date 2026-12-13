@@ -1,0 +1,15 @@
+read_verilog flow/designs/src/gcd/gcd.v
+hierarchy -top gcd -check
+proc
+opt
+memory_dff
+memory_map
+opt
+techmap
+opt
+dfflibmap -liberty flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+abc -liberty flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+clean
+check
+stat
+write_verilog -noattr eda_enhancements/experiments/gcd_mapped.v
